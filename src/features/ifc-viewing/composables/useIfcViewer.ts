@@ -1,5 +1,7 @@
 import { onMounted, onScopeDispose, ref, shallowRef } from 'vue'
 import { ElLoading, ElMessage } from 'element-plus'
+import 'element-plus/es/components/loading/style/css'
+import 'element-plus/es/components/message/style/css'
 import { Color, type Scene } from 'three'
 import { IfcViewerAPI } from 'web-ifc-viewer'
 import type { IFCModel } from 'web-ifc-three/IFC/components/IFCModel'
