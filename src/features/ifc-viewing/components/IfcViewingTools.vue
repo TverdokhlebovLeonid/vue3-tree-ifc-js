@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { Failed } from '@element-plus/icons-vue'
 import { TOOLS } from '@/features/ifc-viewing/constants/dataIfcViewing'
 import { IFC_VIEWING_TOOLS } from '@/features/ifc-viewing/constants/ifcViewingTools'
 
@@ -44,7 +45,7 @@ const cancelTool = (): void => {
         content="Отменить действие инструмента"
         placement="bottom"
       >
-        <el-button type="danger" size="small" plain icon="Failed" @click="cancelTool">
+        <el-button type="danger" size="small" plain :icon="Failed" @click="cancelTool">
           Отмена
         </el-button>
       </el-tooltip>

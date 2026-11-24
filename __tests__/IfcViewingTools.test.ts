@@ -15,14 +15,7 @@ describe('IfcViewingTools test component', () => {
 
   it('Should render', async () => {
     const component = mountTools()
-    expect(
-      component
-        .find('.ifc-tools')
-        .find('.ifc-tools__buttons')
-        .find('.el-button')
-        .find('.el-icon')
-        .exists(),
-    ).toBe(true)
+    expect(component.findAll('.ifc-tools__buttons .el-icon svg')).toHaveLength(4)
     expect(
       component
         .find('.ifc-tools__buttons')
@@ -72,6 +65,7 @@ describe('IfcViewingTools test component', () => {
   it('cancels the plane from its button', async () => {
     const component = mountTools(IFC_VIEWING_TOOLS.createPlane)
     await clickButton(component, 'Отмена')
+    expect(component.find('.ifc-tools__cancel svg').exists()).toBe(true)
     expect(component.emitted('tool-selection')?.[0]).toEqual([IFC_VIEWING_TOOLS.cancelPlane])
   })
 

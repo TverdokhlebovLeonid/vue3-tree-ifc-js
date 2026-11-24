@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { nextTick, onUnmounted, ref, watch } from 'vue'
+import { Refresh, Upload } from '@element-plus/icons-vue'
 import type { ILevelVisibility, IModelLevel } from '@/features/ifc-viewing/types/ifc'
 import { IFC_VIEWING_TOOLS } from '@/features/ifc-viewing/constants/ifcViewingTools'
 import { TEXT_HELP_PLANE } from '@/features/ifc-viewing/constants/dataIfcViewing'
@@ -131,7 +132,7 @@ onUnmounted(() => {
         {{ TEXT_HELP_PLANE }}
       </el-text>
       <el-tooltip effect="dark" content="Исходный вид модели IFC" placement="bottom-end">
-        <el-button type="primary" size="small" plain icon="Refresh" @click="resetView" />
+        <el-button type="primary" size="small" plain :icon="Refresh" @click="resetView" />
       </el-tooltip>
     </div>
     <div
