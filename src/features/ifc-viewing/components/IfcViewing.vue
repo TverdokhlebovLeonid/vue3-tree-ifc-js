@@ -8,21 +8,26 @@ import { useIfcViewer } from '@/features/ifc-viewing/composables/useIfcViewer'
 import { useIfcSubsets } from '@/features/ifc-viewing/composables/useIfcSubsets'
 import { useIfcTools } from '@/features/ifc-viewing/composables/useIfcTools'
 import { useNavCube } from '@/features/ifc-viewing/composables/useNavCube'
+import { useIfcProperties } from '@/features/ifc-viewing/composables/useIfcProperties'
+import type { IfcValue } from '@/features/ifc-viewing/utils/decodeIfcString'
 
 const props = defineProps<{
   isFullscreen: boolean
   toolCommand: { key: number; name: string } | null
   levelHighlight: number[] | null
+  selectedExpressId: number | null
   levelVisibility: ILevelVisibility[]
 }>()
 const activeTool = defineModel<string>('activeTool', { default: '' })
 const emits = defineEmits<{
   (e: 'set-model', value: IModelLevel[]): void
+  (e: 'element-properties', value: IfcValue | null): void
 }>()
 
 let resetSubsets = (): void => undefined
 let setSpatialStructure = async (): Promise<void> => undefined
 let resetActiveTool = (): void => undefined
+let clearProperties = (): void => undefined
 
 const {
   file,
@@ -36,7 +41,10 @@ const {
   resizeViewer,
   dispose,
 } = useIfcViewer({
-  onLoadStart: () => resetSubsets(),
+  onLoadStart: () => {
+    resetSubsets()
+    clearProperties()
+  },
   onModelReady: () => resetSubsets(),
   onSpatialStructure: () => setSpatialStructure(),
   onFileSelected: () => resetActiveTool(),
@@ -70,6 +78,12 @@ resetActiveTool = () => toolSelection('')
 
 const highlightModelLevel = subsets.highlightModelLevel
 const setLevelVisibility = subsets.setLevelVisibility
+const {
+  properties,
+  readProperties,
+  clearProperties: clearLoadedProperties,
+} = useIfcProperties({ ifcViewing, getModelID })
+clearProperties = clearLoadedProperties
 
 watch(
   () => props.toolCommand,
@@ -85,6 +99,19 @@ watch(
     highlightModelLevel(level)
   },
 )
+watch(
+  () => props.selectedExpressId,
+  (expressID) => {
+    if (expressID == null) {
+      clearProperties()
+      return
+    }
+    void readProperties(expressID)
+  },
+)
+watch(properties, (value) => {
+  emits('element-properties', value)
+})
 let appliedVisibility = 0
 watch(
   () => props.levelVisibility,

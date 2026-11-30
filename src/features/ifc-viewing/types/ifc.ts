@@ -7,6 +7,11 @@ export interface ILevelVisibility {
   visible: boolean
 }
 
+export interface ILevelHighlight {
+  ids: number[]
+  expressID: number | null
+}
+
 export interface IModelElement {
   expressID: number
   type: string

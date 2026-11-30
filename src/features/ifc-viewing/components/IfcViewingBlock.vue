@@ -1,14 +1,21 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, shallowRef } from 'vue'
 import IfcViewing from '@/features/ifc-viewing/components/IfcViewing.vue'
 import IfcViewingTools from '@/features/ifc-viewing/components/IfcViewingTools.vue'
 import IfcViewingRequisites from '@/features/ifc-viewing/components/IfcViewingRequisites.vue'
 import { useFullscreen } from '@/features/ifc-viewing/composables/useFullscreen'
-import type { IModelLevel, ILevelVisibility } from '@/features/ifc-viewing/types/ifc'
+import type {
+  ILevelHighlight,
+  ILevelVisibility,
+  IModelLevel,
+} from '@/features/ifc-viewing/types/ifc'
+import type { IfcValue } from '@/features/ifc-viewing/utils/decodeIfcString'
 
 const activeTool = ref('')
 const modelLevels = ref<IModelLevel[]>([])
 const levelHighlight = ref<number[] | null>(null)
+const selectedExpressID = ref<number | null>(null)
+const properties = shallowRef<IfcValue | null>(null)
 const levelVisibility = ref<ILevelVisibility[]>([])
 const toolCommand = ref<{ key: number; name: string } | null>(null)
 let toolCommandKey = 0
@@ -18,15 +25,21 @@ const onToolSelection = (tool: string): void => {
   toolCommandKey += 1
   toolCommand.value = { key: toolCommandKey, name: tool }
 }
-const onLevelHighlight = (level: number[]): void => {
-  levelHighlight.value = level
+const onLevelHighlight = (level: ILevelHighlight): void => {
+  levelHighlight.value = level.ids
+  selectedExpressID.value = level.expressID
 }
 const onLevelVisibility = (data: ILevelVisibility): void => {
   levelVisibility.value = [...levelVisibility.value, data]
 }
+const onElementProperties = (value: IfcValue | null): void => {
+  properties.value = value
+}
 const onSetModel = (model: IModelLevel[]): void => {
   modelLevels.value = model
   levelVisibility.value = []
+  selectedExpressID.value = null
+  properties.value = null
 }
 </script>
 
@@ -37,8 +50,10 @@ const onSetModel = (model: IModelLevel[]): void => {
       :is-fullscreen="isFullscreen"
       :tool-command="toolCommand"
       :level-highlight="levelHighlight"
+      :selected-express-id="selectedExpressID"
       :level-visibility="levelVisibility"
       @set-model="onSetModel"
+      @element-properties="onElementProperties"
     />
     <div
       class="ifc-viewing-block__control-panel"
@@ -52,6 +67,7 @@ const onSetModel = (model: IModelLevel[]): void => {
       <IfcViewingRequisites
         v-show="!isFullscreen"
         :model-levels="modelLevels"
+        :properties="properties"
         @level-highlight="onLevelHighlight"
         @level-visibility="onLevelVisibility"
       />

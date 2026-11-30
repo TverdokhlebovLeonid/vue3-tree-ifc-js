@@ -12,11 +12,12 @@ vi.mock('@/features/ifc-viewing/components/IfcViewing.vue', () => ({
     props: {
       levelVisibility: { type: Array, required: true },
       levelHighlight: { default: null },
+      selectedExpressId: { default: null },
       isFullscreen: { type: Boolean, default: false },
       toolCommand: { default: null },
       activeTool: { type: String, default: '' },
     },
-    emits: ['set-model', 'update:activeTool'],
+    emits: ['set-model', 'update:activeTool', 'element-properties'],
     template: '<div class="viewer-stub" />',
   }),
 }))
@@ -76,6 +77,7 @@ describe('IfcViewingBlock', () => {
       isFullscreen: false,
       toolCommand: null,
       levelHighlight: null,
+      selectedExpressId: null,
       levelVisibility: [],
     })
   })
@@ -147,8 +149,12 @@ describe('IfcViewingBlock', () => {
       { customID: '0-level', visible: false },
     ])
 
+    await clickButton(block, 'Этаж/Уровень')
+    expect(viewerOf(block).props('selectedExpressId')).toBe(63)
+
     await showModel(block)
     expect(viewerOf(block).props('levelVisibility')).toEqual([])
+    expect(viewerOf(block).props('selectedExpressId')).toBeNull()
     expect(block.find('.el-checkbox').classes()).toContain('is-checked')
   })
 
@@ -156,9 +162,11 @@ describe('IfcViewingBlock', () => {
     await showModel(block)
     await clickButton(block, 'Этаж/Уровень')
     expect(viewerOf(block).props('levelHighlight')).toEqual([8800, 8862, 8928, 9100, 9101])
+    expect(viewerOf(block).props('selectedExpressId')).toBe(63)
 
     await clickButton(block, 'Этаж/Уровень')
     expect(viewerOf(block).props('levelHighlight')).toEqual([])
+    expect(viewerOf(block).props('selectedExpressId')).toBeNull()
   })
 
   it('keeps the highlight when another level is hidden', async () => {
@@ -178,6 +186,7 @@ describe('IfcViewingBlock', () => {
     await block.vm.$nextTick()
 
     expect(viewerOf(block).props('levelHighlight')).toEqual([700])
+    expect(viewerOf(block).props('selectedExpressId')).toBe(70)
     expect(viewerOf(block).props('levelVisibility')).toEqual([
       { customID: '0-level', visible: false },
     ])
@@ -203,6 +212,7 @@ describe('IfcViewingBlock', () => {
     await block.vm.$nextTick()
 
     expect(viewerOf(block).props('levelHighlight')).toEqual([])
+    expect(viewerOf(block).props('selectedExpressId')).toBeNull()
     expect(viewerOf(block).props('levelVisibility')).toEqual([
       { customID: '0-level', visible: false },
     ])

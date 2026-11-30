@@ -1,11 +1,18 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import type { ILevelVisibility, IModelElement, IModelLevel } from '@/features/ifc-viewing/types/ifc'
+import type {
+  ILevelHighlight,
+  ILevelVisibility,
+  IModelElement,
+  IModelLevel,
+} from '@/features/ifc-viewing/types/ifc'
+import type { IfcValue } from '@/features/ifc-viewing/utils/decodeIfcString'
 import { dictionaryIfcViewing, DEFAULT_KEY } from '@/features/ifc-viewing/constants/dictionaryIfcViewing'
 import { collectHighlightIds } from '@/features/ifc-viewing/utils/spatialStructure'
 
 const props = defineProps<{
   modelLevels: IModelLevel[]
+  properties?: IfcValue | null
 }>()
 const levelActive = ref<number | null>(null)
 const shown = ref<Record<string, boolean>>({})
@@ -22,7 +29,7 @@ watch(
 )
 
 const emits = defineEmits<{
-  (e: 'level-highlight', value: number[]): void
+  (e: 'level-highlight', value: ILevelHighlight): void
   (e: 'level-visibility', value: ILevelVisibility): void
 }>()
 
@@ -37,11 +44,11 @@ const isShown = (element: IModelLevel): boolean => shown.value[element.customID]
 const setLevelHighlight = (element: IModelLevel | IModelElement): void => {
   if (levelActive.value === element.expressID) {
     levelActive.value = null
-    emits('level-highlight', [])
+    emits('level-highlight', { ids: [], expressID: null })
     return
   }
   levelActive.value = element.expressID
-  emits('level-highlight', highlightIds(element))
+  emits('level-highlight', { ids: highlightIds(element), expressID: element.expressID })
 }
 
 const setLevelVisibility = (element: IModelLevel, visible: boolean): void => {
@@ -51,7 +58,7 @@ const setLevelVisibility = (element: IModelLevel, visible: boolean): void => {
   const activeID = levelActive.value
   if (activeID !== element.expressID && !containsExpressID(element.children, activeID)) return
   levelActive.value = null
-  emits('level-highlight', [])
+  emits('level-highlight', { ids: [], expressID: null })
 }
 
 const setElementName = (name: string): string => {

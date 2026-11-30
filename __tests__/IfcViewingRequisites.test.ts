@@ -43,11 +43,13 @@ describe('IfcViewingRequisites test component', () => {
     expect(label.element.tagName).toBe('BUTTON')
     expect(label.attributes('type')).toBe('button')
     await label.trigger('click')
-    expect(component.emitted('level-highlight')?.[0]).toEqual([[8800, 8862, 8928, 9100, 9101]])
+    expect(component.emitted('level-highlight')?.[0]).toEqual([
+      { ids: [8800, 8862, 8928, 9100, 9101], expressID: 63 },
+    ])
     expect(component.find('.ifc-requisites__label_active').exists()).toBe(true)
 
     await label.trigger('click')
-    expect(component.emitted('level-highlight')?.[1]).toEqual([[]])
+    expect(component.emitted('level-highlight')?.[1]).toEqual([{ ids: [], expressID: null }])
     expect(component.find('.ifc-requisites__label_active').exists()).toBe(false)
   })
 
@@ -63,7 +65,7 @@ describe('IfcViewingRequisites test component', () => {
     ])
     await component.vm.$nextTick()
     await levelLabel(component).trigger('click')
-    expect(component.emitted('level-highlight')?.[0]).toEqual([[63]])
+    expect(component.emitted('level-highlight')?.[0]).toEqual([{ ids: [63], expressID: 63 }])
   })
 
   it('highlights nothing when the level subset has no ids', async () => {
@@ -73,7 +75,7 @@ describe('IfcViewingRequisites test component', () => {
     ])
     await component.vm.$nextTick()
     await levelLabel(component).trigger('click')
-    expect(component.emitted('level-highlight')?.[0]).toEqual([[]])
+    expect(component.emitted('level-highlight')?.[0]).toEqual([{ ids: [], expressID: 63 }])
   })
 
   it('clears the highlight when the active level is hidden', async () => {
@@ -85,7 +87,7 @@ describe('IfcViewingRequisites test component', () => {
     expect(component.emitted('level-visibility')?.[0]).toEqual([
       { customID: '0-level', visible: false },
     ])
-    expect(component.emitted('level-highlight')?.at(-1)).toEqual([[]])
+    expect(component.emitted('level-highlight')?.at(-1)).toEqual([{ ids: [], expressID: null }])
     expect(component.find('.ifc-requisites__label_active').exists()).toBe(false)
   })
 
