@@ -3,8 +3,7 @@ import IfcViewingRequisites from '@/features/ifc-viewing/components/IfcViewingRe
 import { mockModelLevels } from './dataMock'
 import type { IModelLevel } from '@/features/ifc-viewing/types/ifc'
 
-const levelLabel = (component: ReturnType<typeof mount>) =>
-  component.find('.ifc-requisites__label')
+const levelLabel = (component: ReturnType<typeof mount>) => component.find('.ifc-requisites__label')
 
 const mountWithModel = (model: IModelLevel[] = structuredClone(mockModelLevels)) =>
   mount(IfcViewingRequisites, { props: { modelLevels: model } })
@@ -107,7 +106,36 @@ describe('IfcViewingRequisites test component', () => {
 
     await component.get('input[type="checkbox"]').setValue(true)
     expect(component.find('.el-checkbox').classes()).toContain('is-checked')
-    expect(component.emitted('level-visibility')?.[1]).toEqual([{ customID: '0-level', visible: true }])
+    expect(component.emitted('level-visibility')?.[1]).toEqual([
+      { customID: '0-level', visible: true },
+    ])
     expect(component.emitted('level-highlight')).toBeUndefined()
+  })
+
+  it('shows the selected element properties beside the tree', async () => {
+    const component = mountWithModel()
+    expect(component.text()).toContain('Выберите строку в дереве')
+
+    await component.setProps({
+      properties: {
+        Name: { value: 'Кровля' },
+        Elevation: { value: 7.5 },
+        psets: [
+          {
+            Name: { value: 'Pset_Storey' },
+            HasProperties: [{ Name: { value: 'Reference' }, NominalValue: { value: 'A-1' } }],
+          },
+        ],
+      },
+    })
+    await component.vm.$nextTick()
+
+    expect(component.find('.ifc-properties').exists()).toBe(true)
+    expect(component.text()).toContain('Кровля')
+    expect(component.text()).toContain('Отметка')
+    expect(component.text()).toContain('7.5')
+    expect(component.text()).toContain('Reference')
+    expect(component.text()).toContain('A-1')
+    expect(component.text()).not.toContain('Выберите строку в дереве')
   })
 })

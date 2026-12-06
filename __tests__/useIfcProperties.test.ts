@@ -22,7 +22,7 @@ describe('useIfcProperties', () => {
     const { getProperties, propertiesApi } = createHarness()
     await propertiesApi.readProperties(63)
 
-    expect(getProperties).toHaveBeenCalledWith(0, 63, true)
+    expect(getProperties).toHaveBeenCalledWith(0, 63, true, true)
     expect(propertiesApi.properties.value).toEqual({ Name: { value: 'Кровля' } })
   })
 
@@ -39,6 +39,7 @@ describe('useIfcProperties', () => {
 
     const first = propertiesApi.readProperties(63)
     const second = propertiesApi.readProperties(65)
+    expect(propertiesApi.properties.value).toBeNull()
     finishFirst({ Name: { value: '\\X2\\041A0440043E0432043B044F\\X0\\' } })
     await Promise.all([first, second])
 

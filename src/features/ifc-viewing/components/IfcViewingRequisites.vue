@@ -7,13 +7,20 @@ import type {
   IModelLevel,
 } from '@/features/ifc-viewing/types/ifc'
 import type { IfcValue } from '@/features/ifc-viewing/utils/decodeIfcString'
-import { dictionaryIfcViewing, DEFAULT_KEY } from '@/features/ifc-viewing/constants/dictionaryIfcViewing'
+import {
+  dictionaryIfcViewing,
+  DEFAULT_KEY,
+} from '@/features/ifc-viewing/constants/dictionaryIfcViewing'
 import { collectHighlightIds } from '@/features/ifc-viewing/utils/spatialStructure'
+import IfcViewingProperties from '@/features/ifc-viewing/components/IfcViewingProperties.vue'
 
-const props = defineProps<{
-  modelLevels: IModelLevel[]
-  properties?: IfcValue | null
-}>()
+const props = withDefaults(
+  defineProps<{
+    modelLevels: IModelLevel[]
+    properties?: IfcValue | null
+  }>(),
+  { properties: null },
+)
 const levelActive = ref<number | null>(null)
 const shown = ref<Record<string, boolean>>({})
 
@@ -75,49 +82,59 @@ const PROPS_TREE = {
 
 <template>
   <div v-if="modelLevels.length" class="ifc-requisites">
-    <el-text size="large" tag="b" type="primary">Реквизиты</el-text>
-    <el-tree-v2
-      style="max-width: 100%"
-      :expand-on-click-node="false"
-      :data="modelLevels"
-      :props="PROPS_TREE"
-      :height="400"
-    >
-      <template #default="{ data }">
-        <el-tooltip
-          v-if="data?.customID"
-          effect="dark"
-          :content="isShown(data) ? 'Скрыть' : 'Показать'"
-          placement="bottom"
-        >
-          <el-checkbox
-            :model-value="isShown(data)"
-            size="large"
-            @change="setLevelVisibility(data, $event === true)"
-          />
-        </el-tooltip>
-        <el-tooltip
-          effect="dark"
-          :content="data.expressID === levelActive ? 'Убрать выделение' : 'Выделить элемент'"
-          placement="bottom"
-        >
-          <button
-            type="button"
-            class="ifc-requisites__label"
-            :class="{ 'ifc-requisites__label_active': data.expressID === levelActive }"
-            @click="setLevelHighlight(data)"
+    <div class="ifc-requisites__tree">
+      <el-text size="large" tag="b" type="primary">Реквизиты</el-text>
+      <el-tree-v2
+        style="max-width: 100%"
+        :expand-on-click-node="false"
+        :data="modelLevels"
+        :props="PROPS_TREE"
+        :height="400"
+      >
+        <template #default="{ data }">
+          <el-tooltip
+            v-if="data?.customID"
+            effect="dark"
+            :content="isShown(data) ? 'Скрыть' : 'Показать'"
+            placement="bottom"
           >
-            {{ setElementName(data?.type?.toString() || DEFAULT_KEY) }}
-          </button>
-        </el-tooltip>
-      </template>
-    </el-tree-v2>
+            <el-checkbox
+              :model-value="isShown(data)"
+              size="large"
+              @change="setLevelVisibility(data, $event === true)"
+            />
+          </el-tooltip>
+          <el-tooltip
+            effect="dark"
+            :content="data.expressID === levelActive ? 'Убрать выделение' : 'Выделить элемент'"
+            placement="bottom"
+          >
+            <button
+              type="button"
+              class="ifc-requisites__label"
+              :class="{ 'ifc-requisites__label_active': data.expressID === levelActive }"
+              @click="setLevelHighlight(data)"
+            >
+              {{ setElementName(data?.type?.toString() || DEFAULT_KEY) }}
+            </button>
+          </el-tooltip>
+        </template>
+      </el-tree-v2>
+    </div>
+    <IfcViewingProperties :properties="properties" />
   </div>
 </template>
 
 <style scoped lang="sass">
 .ifc-requisites
   margin-top: 20px
+  display: flex
+  flex-wrap: wrap
+  gap: 16px
+  align-items: flex-start
+  &__tree
+    flex: 1 1 320px
+    min-width: 0
   .el-tree
     background-color: $color-bg-light
     margin-top: 10px

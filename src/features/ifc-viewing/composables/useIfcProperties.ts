@@ -25,8 +25,9 @@ export const useIfcProperties = (options: UseIfcPropertiesOptions) => {
       properties.value = null
       return
     }
+    properties.value = null
     try {
-      const raw = await viewer.IFC.getProperties(modelID, expressID, true)
+      const raw = await viewer.IFC.getProperties(modelID, expressID, true, true)
       if (request !== requestId) return
       properties.value = raw == null ? null : decodeIfcValues(raw)
     } catch {
