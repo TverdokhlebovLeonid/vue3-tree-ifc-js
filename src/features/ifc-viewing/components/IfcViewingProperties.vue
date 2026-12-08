@@ -6,8 +6,9 @@ import { formatIfcProperties } from '@/features/ifc-viewing/utils/formatIfcPrope
 const props = withDefaults(
   defineProps<{
     properties?: IfcValue | null
+    loading?: boolean
   }>(),
-  { properties: null },
+  { properties: null, loading: false },
 )
 
 const selected = computed(() => {
@@ -21,17 +22,20 @@ const groups = computed(() => formatIfcProperties(selected.value))
 <template>
   <section class="ifc-properties">
     <el-text size="large" tag="b" type="primary">Свойства</el-text>
-    <p v-if="selected == null" class="ifc-properties__empty">Выберите строку в дереве</p>
+    <p v-if="loading" class="ifc-properties__empty">Загрузка…</p>
+    <p v-else-if="selected == null" class="ifc-properties__empty">Выберите строку в дереве</p>
     <p v-else-if="!groups.length" class="ifc-properties__empty">Нет отображаемых свойств</p>
-    <div v-for="(group, groupIndex) in groups" :key="groupIndex" class="ifc-properties__group">
-      <el-text tag="b">{{ group.title }}</el-text>
-      <dl v-if="group.lines.length">
-        <template v-for="(line, lineIndex) in group.lines" :key="lineIndex">
-          <dt>{{ line.label }}</dt>
-          <dd>{{ line.value }}</dd>
-        </template>
-      </dl>
-    </div>
+    <template v-else>
+      <div v-for="(group, groupIndex) in groups" :key="groupIndex" class="ifc-properties__group">
+        <el-text tag="b">{{ group.title }}</el-text>
+        <dl v-if="group.lines.length">
+          <template v-for="(line, lineIndex) in group.lines" :key="lineIndex">
+            <dt>{{ line.label }}</dt>
+            <dd>{{ line.value }}</dd>
+          </template>
+        </dl>
+      </div>
+    </template>
   </section>
 </template>
 

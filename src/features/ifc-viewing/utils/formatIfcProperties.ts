@@ -33,7 +33,6 @@ const FIELD_ORDER = [
 
 const LABELS: Record<string, string> = {
   expressID: 'expressID',
-  Name: 'Наименование',
   LongName: 'Полное имя',
   Description: 'Описание',
   ObjectType: 'Тип объекта',

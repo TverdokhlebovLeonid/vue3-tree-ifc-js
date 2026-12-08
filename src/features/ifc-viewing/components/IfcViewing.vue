@@ -22,6 +22,7 @@ const activeTool = defineModel<string>('activeTool', { default: '' })
 const emits = defineEmits<{
   (e: 'set-model', value: IModelLevel[]): void
   (e: 'element-properties', value: IfcValue | null): void
+  (e: 'properties-loading', value: boolean): void
 }>()
 
 let resetSubsets = (): void => undefined
@@ -80,6 +81,7 @@ const highlightModelLevel = subsets.highlightModelLevel
 const setLevelVisibility = subsets.setLevelVisibility
 const {
   properties,
+  loading: propertiesLoading,
   readProperties,
   clearProperties: clearLoadedProperties,
 } = useIfcProperties({ ifcViewing, getModelID })
@@ -111,6 +113,9 @@ watch(
 )
 watch(properties, (value) => {
   emits('element-properties', value)
+})
+watch(propertiesLoading, (value) => {
+  emits('properties-loading', value)
 })
 let appliedVisibility = 0
 watch(

@@ -18,8 +18,9 @@ const props = withDefaults(
   defineProps<{
     modelLevels: IModelLevel[]
     properties?: IfcValue | null
+    loading?: boolean
   }>(),
-  { properties: null },
+  { properties: null, loading: false },
 )
 const levelActive = ref<number | null>(null)
 const shown = ref<Record<string, boolean>>({})
@@ -121,7 +122,7 @@ const PROPS_TREE = {
         </template>
       </el-tree-v2>
     </div>
-    <IfcViewingProperties :properties="properties" />
+    <IfcViewingProperties :properties="properties" :loading="loading" />
   </div>
 </template>
 

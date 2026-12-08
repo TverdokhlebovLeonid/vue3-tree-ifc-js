@@ -1,4 +1,4 @@
-import { shallowRef } from 'vue'
+import { ref, shallowRef } from 'vue'
 import type { ShallowRef } from 'vue'
 import type { IIfcViewerAPI } from '@/features/ifc-viewing/types/ifc'
 import { decodeIfcValues, type IfcValue } from '@/features/ifc-viewing/utils/decodeIfcString'
@@ -10,11 +10,13 @@ type UseIfcPropertiesOptions = {
 
 export const useIfcProperties = (options: UseIfcPropertiesOptions) => {
   const properties = shallowRef<IfcValue | null>(null)
+  const loading = ref(false)
   let requestId = 0
 
   const clearProperties = (): void => {
     requestId += 1
     properties.value = null
+    loading.value = false
   }
 
   const readProperties = async (expressID: number): Promise<void> => {
@@ -23,18 +25,22 @@ export const useIfcProperties = (options: UseIfcPropertiesOptions) => {
     const viewer = options.ifcViewing.value
     if (modelID == null || !viewer) {
       properties.value = null
+      loading.value = false
       return
     }
     properties.value = null
+    loading.value = true
     try {
       const raw = await viewer.IFC.getProperties(modelID, expressID, true, true)
       if (request !== requestId) return
       properties.value = raw == null ? null : decodeIfcValues(raw)
+      loading.value = false
     } catch {
       if (request !== requestId) return
       properties.value = null
+      loading.value = false
     }
   }
 
-  return { properties, readProperties, clearProperties }
+  return { properties, loading, readProperties, clearProperties }
 }

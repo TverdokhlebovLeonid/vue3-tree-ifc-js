@@ -23,6 +23,7 @@ describe('useIfcProperties', () => {
     await propertiesApi.readProperties(63)
 
     expect(getProperties).toHaveBeenCalledWith(0, 63, true, true)
+    expect(propertiesApi.loading.value).toBe(false)
     expect(propertiesApi.properties.value).toEqual({ Name: { value: 'Кровля' } })
   })
 
@@ -39,10 +40,12 @@ describe('useIfcProperties', () => {
 
     const first = propertiesApi.readProperties(63)
     const second = propertiesApi.readProperties(65)
+    expect(propertiesApi.loading.value).toBe(true)
     expect(propertiesApi.properties.value).toBeNull()
     finishFirst({ Name: { value: '\\X2\\041A0440043E0432043B044F\\X0\\' } })
     await Promise.all([first, second])
 
+    expect(propertiesApi.loading.value).toBe(false)
     expect(propertiesApi.properties.value).toEqual({ Name: { value: 'Л' } })
   })
 
@@ -50,6 +53,7 @@ describe('useIfcProperties', () => {
     const missing = createHarness(null)
     await missing.propertiesApi.readProperties(63)
     expect(missing.getProperties).not.toHaveBeenCalled()
+    expect(missing.propertiesApi.loading.value).toBe(false)
     expect(missing.propertiesApi.properties.value).toBeNull()
 
     const { getProperties, propertiesApi } = createHarness()
@@ -57,6 +61,7 @@ describe('useIfcProperties', () => {
     getProperties.mockRejectedValueOnce(new Error('missing'))
     await propertiesApi.readProperties(70)
     await flushPromises()
+    expect(propertiesApi.loading.value).toBe(false)
     expect(propertiesApi.properties.value).toBeNull()
   })
 
@@ -70,9 +75,12 @@ describe('useIfcProperties', () => {
         }),
     )
     const pending = propertiesApi.readProperties(63)
+    expect(propertiesApi.loading.value).toBe(true)
     propertiesApi.clearProperties()
+    expect(propertiesApi.loading.value).toBe(false)
     finish({ Name: { value: '\\X2\\041B\\X0\\' } })
     await pending
+    expect(propertiesApi.loading.value).toBe(false)
     expect(propertiesApi.properties.value).toBeNull()
   })
 })

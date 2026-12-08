@@ -16,6 +16,7 @@ const modelLevels = ref<IModelLevel[]>([])
 const levelHighlight = ref<number[] | null>(null)
 const selectedExpressID = ref<number | null>(null)
 const properties = shallowRef<IfcValue | null>(null)
+const propertiesLoading = ref(false)
 const levelVisibility = ref<ILevelVisibility[]>([])
 const toolCommand = ref<{ key: number; name: string } | null>(null)
 let toolCommandKey = 0
@@ -35,11 +36,15 @@ const onLevelVisibility = (data: ILevelVisibility): void => {
 const onElementProperties = (value: IfcValue | null): void => {
   properties.value = value
 }
+const onPropertiesLoading = (value: boolean): void => {
+  propertiesLoading.value = value
+}
 const onSetModel = (model: IModelLevel[]): void => {
   modelLevels.value = model
   levelVisibility.value = []
   selectedExpressID.value = null
   properties.value = null
+  propertiesLoading.value = false
 }
 </script>
 
@@ -54,6 +59,7 @@ const onSetModel = (model: IModelLevel[]): void => {
       :level-visibility="levelVisibility"
       @set-model="onSetModel"
       @element-properties="onElementProperties"
+      @properties-loading="onPropertiesLoading"
     />
     <div
       class="ifc-viewing-block__control-panel"
@@ -68,6 +74,7 @@ const onSetModel = (model: IModelLevel[]): void => {
         v-show="!isFullscreen"
         :model-levels="modelLevels"
         :properties="properties"
+        :loading="propertiesLoading"
         @level-highlight="onLevelHighlight"
         @level-visibility="onLevelVisibility"
       />

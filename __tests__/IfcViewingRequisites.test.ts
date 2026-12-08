@@ -138,4 +138,16 @@ describe('IfcViewingRequisites test component', () => {
     expect(component.text()).toContain('A-1')
     expect(component.text()).not.toContain('Выберите строку в дереве')
   })
+
+  it('shows a loading hint while properties are still being read', async () => {
+    const component = mountWithModel()
+    await component.setProps({
+      loading: true,
+      properties: { Name: { value: 'Кровля' } },
+    })
+
+    expect(component.text()).toContain('Загрузка…')
+    expect(component.text()).not.toContain('Выберите строку в дереве')
+    expect(component.text()).not.toContain('Кровля')
+  })
 })
