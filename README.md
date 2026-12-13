@@ -79,9 +79,12 @@ npm run preview
 
 ```sh
 npm run type-check
+npm run lint-check
 npm run lint
 npm run format
 ```
+
+`lint-check` reports problems. `lint` applies the fixes. GitHub Actions runs `lint-check`, type checking, the tests once, and the production build on every push and pull request.
 
 ### Tests
 
