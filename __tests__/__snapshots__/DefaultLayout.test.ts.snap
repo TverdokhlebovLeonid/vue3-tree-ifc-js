@@ -3,7 +3,19 @@
 exports[`DefaultLayout test component > Snapshot component 1`] = `
 "<div data-v-75d0be1e="" class="default-layout">
   <section data-v-75d0be1e="" class="el-container is-vertical">
-    <header data-v-75d0be1e="" class="el-header"><span data-v-75d0be1e="" class="el-text">Просмотр IFC файлов - Vitest</span></header>
+    <header data-v-75d0be1e="" class="el-header">
+      <div data-v-75d0be1e="" class="default-layout__brand"><svg data-v-75d0be1e="" class="default-layout__mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect data-v-75d0be1e="" width="48" height="48" rx="14"></rect>
+          <path data-v-75d0be1e="" d="M9 33.5V19.5L24 11l15 8.5v14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"></path>
+          <path data-v-75d0be1e="" d="M18 33.5v-9h12v9" fill="none" stroke="#bfdbfe" stroke-width="2.2" stroke-linejoin="round"></path>
+          <path data-v-75d0be1e="" d="M8 23.5h32" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <div data-v-75d0be1e="" class="default-layout__titles"><span data-v-75d0be1e="" class="el-text">Просмотр IFC файлов - Vitest</span>
+          <p data-v-75d0be1e="">Модель, этажи и свойства</p>
+        </div>
+      </div>
+      <div data-v-75d0be1e="" class="default-layout__badge">IFC</div>
+    </header>
     <main data-v-75d0be1e="" class="el-main">
       <div class="vitest-slot-div">
         <p>Vitest Slot</p>
