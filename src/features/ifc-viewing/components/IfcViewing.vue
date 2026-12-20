@@ -160,13 +160,13 @@ onUnmounted(() => {
           </el-button>
         </el-tooltip>
       </div>
-      <el-text v-if="activeTool === IFC_VIEWING_TOOLS.createPlane" type="success" size="small">
-        {{ TEXT_HELP_PLANE }}
-      </el-text>
       <el-tooltip effect="dark" content="Исходный вид модели IFC" placement="bottom-end">
         <el-button type="primary" size="small" plain :icon="Refresh" @click="resetView" />
       </el-tooltip>
     </div>
+    <p v-if="activeTool === IFC_VIEWING_TOOLS.createPlane" class="ifc-viewing__help">
+      {{ TEXT_HELP_PLANE }}
+    </p>
     <div
       v-if="activeTool === IFC_VIEWING_TOOLS.createCoordinates"
       class="ifc-viewing__coordinates"
@@ -190,30 +190,57 @@ onUnmounted(() => {
 
 <style scoped lang="sass">
 .ifc-viewing
-  flex: 1
-  min-height: 220px
+  flex: 1 1 520px
+  min-width: 0
+  min-height: 360px
   display: flex
   flex-direction: column
   position: relative
+  padding: 10px
+  border-radius: 18px
+  background: $color-stage
+  box-shadow: 0 16px 40px rgba(16, 24, 40, 0.16)
   &__buttons
-    flex-shrink: 0
+    position: absolute
+    z-index: 2
+    top: 22px
+    left: 22px
     display: flex
-    flex-direction: row
     align-items: center
-    justify-content: space-between
-    margin: 10px 0
+    gap: 8px
     &_upload
+      border-radius: 999px
+      background: rgba(255, 255, 255, 0.94)
+      box-shadow: 0 8px 18px rgba(16, 24, 40, 0.16)
       button
         padding: 0
         label
-          padding: 5px
+          padding: 6px 10px
           cursor: pointer
+  &__help
+    position: absolute
+    z-index: 2
+    left: 50%
+    bottom: 22px
+    transform: translateX(-50%)
+    max-width: min(560px, calc(100% - 48px))
+    margin: 0
+    padding: 8px 12px
+    border-radius: 12px
+    background: rgba(255, 255, 255, 0.94)
+    color: $color-text-dark
+    font-size: 13px
+    text-align: center
   &__coordinates
     display: flex
     flex-direction: column
     position: absolute
-    z-index: 1
-    padding: 10px
+    z-index: 2
+    left: 22px
+    bottom: 22px
+    padding: 10px 12px
+    border-radius: 12px
+    background: rgba(255, 255, 255, 0.94)
     span
       color: $color-text-dark
   &__container
@@ -221,6 +248,7 @@ onUnmounted(() => {
     min-height: 0
     overflow: hidden
     position: relative
+    border-radius: 12px
     &:focus-visible
       outline: none !important
     &_cube
