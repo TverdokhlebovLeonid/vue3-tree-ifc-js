@@ -21,7 +21,7 @@ describe('IfcViewingTools test component', () => {
         .find('.ifc-tools__buttons')
         .findAll('span')
         .map((span) => span.text()),
-    ).toEqual(['Плоскость', 'Координаты', 'Куб', 'Во весь экран'])
+    ).toEqual(['Плоскость', 'Координаты', 'Куб', 'Экран'])
     const coordinateTip = component
       .findAllComponents({ name: 'ElTooltip' })
       .find((tip) => tip.text().includes('Координаты'))
@@ -48,7 +48,7 @@ describe('IfcViewingTools test component', () => {
 
   it('opens fullscreen from its button', async () => {
     const component = mountTools(IFC_VIEWING_TOOLS.createCoordinates)
-    await clickButton(component, 'Во весь экран')
+    await clickButton(component, 'Экран')
     expect(component.emitted('open-fullscreen')).toHaveLength(1)
     expect(component.emitted('tool-selection')).toBeUndefined()
     expect(component.find('.ifc-tools__buttons_active').text()).toContain('Координаты')

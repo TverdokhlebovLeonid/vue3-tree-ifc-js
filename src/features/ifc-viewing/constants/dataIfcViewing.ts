@@ -24,7 +24,7 @@ export const TOOLS: ITools[] = [
   {
     icon: FullScreen,
     popover: 'Раскрыть на весь экран',
-    name: 'Во весь экран',
+    name: 'Экран',
     tool: IFC_VIEWING_TOOLS.fullScreen,
   },
 ]

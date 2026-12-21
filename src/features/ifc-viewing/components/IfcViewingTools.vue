@@ -75,14 +75,21 @@ const cancelTool = (): void => {
 
 <style scoped lang="sass">
 .ifc-tools
-  margin-top: 10px
   display: flex
-  flex-direction: row
-  justify-content: space-between
+  flex-direction: column
+  gap: 10px
   &__buttons
     display: flex
-    flex-direction: row
-    justify-content: flex-end
+    flex-wrap: wrap
+    gap: 8px
+    :deep(.el-button)
+      width: auto
+      height: 32px
+      margin: 0
+      padding: 0 12px
+      border-radius: 999px
     &_active
       background-color: $color-btn-active
+      border-color: $color-brand
+      color: $color-brand-dark
 </style>

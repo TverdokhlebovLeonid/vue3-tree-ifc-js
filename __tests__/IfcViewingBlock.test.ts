@@ -109,7 +109,7 @@ describe('IfcViewingBlock', () => {
 
   it('opens fullscreen from the toolbar and closes it from the button', async () => {
     await showModel(block)
-    await clickButton(block, 'Во весь экран')
+    await clickButton(block, 'Экран')
     await flushPromises()
 
     const viewer = viewerOf(block)
@@ -131,7 +131,7 @@ describe('IfcViewingBlock', () => {
   it('keeps the active tool when fullscreen opens', async () => {
     viewerOf(block).vm.$emit('update:activeTool', IFC_VIEWING_TOOLS.createCoordinates)
     await block.vm.$nextTick()
-    await clickButton(block, 'Во весь экран')
+    await clickButton(block, 'Экран')
     await flushPromises()
 
     expect(viewerOf(block).props('activeTool')).toBe(IFC_VIEWING_TOOLS.createCoordinates)
