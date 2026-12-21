@@ -95,27 +95,65 @@ const onSetModel = (model: IModelLevel[]): void => {
   flex: 1
   min-height: 0
   display: flex
-  flex-direction: column
+  flex-direction: row
+  align-items: stretch
+  gap: 16px
   &__fullscreen
     position: fixed
     top: 0
     left: 0
     width: 100%
     height: 100%
-    background-color: $color-bg-light
+    gap: 0
+    background-color: $color-stage
     z-index: 10
+    :deep(.ifc-viewing)
+      padding: 0
+      border-radius: 0
+      box-shadow: none
+    :deep(.ifc-tools)
+      width: max-content
+      max-width: 100%
+      padding: 10px
+      border-radius: 16px
+      background: rgba(255, 255, 255, 0.94)
   &__control-panel
-    flex-shrink: 0
+    flex: 0 1 420px
+    min-width: 300px
+    min-height: 0
+    overflow: auto
+    padding: 14px
+    border: 1px solid $color-line
+    border-radius: 18px
+    background: $color-light
+    box-shadow: 0 12px 32px rgba(16, 24, 40, 0.08)
     &_fullscreen
       position: absolute
-      bottom: 5%
-      left: 10px
-      right: 10px
-      width: calc(100% - 20px)
+      bottom: 24px
+      left: 16px
+      right: auto
+      width: max-content
+      max-width: calc(100% - 32px)
+      min-width: 0
+      overflow: visible
+      padding: 0
+      border: 0
+      border-radius: 0
       background-color: transparent
+      box-shadow: none
     &_close-btn
       position: fixed
-      right: calc( 50% - 23px )
-      top: 0
-      margin-top: 20px
+      top: 20px
+      left: 50%
+      right: auto
+      z-index: 2
+      margin: 0
+      transform: translateX(-50%)
+
+@media (max-width: 980px)
+  .ifc-viewing-block:not(.ifc-viewing-block__fullscreen)
+    flex-direction: column
+    .ifc-viewing-block__control-panel
+      flex-basis: auto
+      max-height: 46vh
 </style>

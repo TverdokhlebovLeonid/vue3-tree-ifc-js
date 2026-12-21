@@ -192,7 +192,7 @@ onUnmounted(() => {
 .ifc-viewing
   flex: 1 1 520px
   min-width: 0
-  min-height: 360px
+  min-height: 220px
   display: flex
   flex-direction: column
   position: relative
