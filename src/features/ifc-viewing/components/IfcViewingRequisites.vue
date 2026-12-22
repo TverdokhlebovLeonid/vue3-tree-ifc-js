@@ -90,7 +90,7 @@ const PROPS_TREE = {
         :expand-on-click-node="false"
         :data="modelLevels"
         :props="PROPS_TREE"
-        :height="400"
+        :height="248"
       >
         <template #default="{ data }">
           <el-tooltip
@@ -128,16 +128,16 @@ const PROPS_TREE = {
 
 <style scoped lang="sass">
 .ifc-requisites
-  margin-top: 20px
+  margin-top: 16px
   display: flex
-  flex-wrap: wrap
+  flex-direction: column
   gap: 16px
-  align-items: flex-start
   &__tree
-    flex: 1 1 320px
     min-width: 0
+    padding-top: 14px
+    border-top: 1px solid $color-line
   .el-tree
-    background-color: $color-bg-light
+    background-color: transparent
     margin-top: 10px
   &__label
     margin: 0

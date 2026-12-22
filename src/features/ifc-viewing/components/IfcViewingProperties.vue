@@ -41,10 +41,11 @@ const groups = computed(() => formatIfcProperties(selected.value))
 
 <style scoped lang="sass">
 .ifc-properties
-  flex: 1 1 320px
   min-width: 0
-  max-height: 400px
+  max-height: 360px
+  padding-top: 14px
   overflow: auto
+  border-top: 1px solid $color-line
   &__empty
     margin: 10px 0 0
     color: var(--el-text-color-secondary)
